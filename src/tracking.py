@@ -1,18 +1,20 @@
-"""Reconstructed distance-estimation portion of the July 2026 tracking module."""
+"""Distance estimation and camera-relative offset calculations."""
 
-from pathlib import Path
 from functools import lru_cache
+from pathlib import Path
 
 import joblib
 import numpy as np
 
-MODEL_DIR = Path(__file__).resolve().parent
+# Keep the calibration files in the repository-level models directory.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+MODEL_DIR = REPO_ROOT / "models"
 
 
 @lru_cache(maxsize=1)
 def _load_models():
-    exponential = joblib.load(MODEL_DIR / 'exponential_pixel_distance_model.pkl')
-    linear = joblib.load(MODEL_DIR / 'linear_pixel_distance_model.pkl')
+    exponential = joblib.load(MODEL_DIR / "exponential_pixel_distance_model.pkl")
+    linear = joblib.load(MODEL_DIR / "linear_pixel_distance_model.pkl")
     return exponential, linear
 
 
@@ -20,7 +22,7 @@ def pixels_to_distance(pixel):
     """Estimate distance in centimeters from a calibrated pixel measurement."""
     pixel = float(pixel)
     if not np.isfinite(pixel) or pixel <= 0:
-        raise ValueError('Pixel size must be positive and finite.')
+        raise ValueError("Pixel size must be positive and finite.")
 
     (a, b, c), (m, intercept) = _load_models()
 
@@ -62,8 +64,8 @@ def calculate_distance(radius, screen_width=None, fov=72, *, use_diameter=False)
 
 def calculate_offset(center, frame_width, frame_height, distance, fov=72):
     """Convert the target's pixel offset into centimeters in the camera plane."""
-    # Use the horizontal FOV to find the focal length in pixels. Assuming
-    # square pixels, the same focal length applies to the vertical axis.
+    # Use the horizontal FOV to find focal length in pixels. Assuming square
+    # pixels, the same focal length applies to the vertical axis.
     focal_length = frame_width / (2 * np.tan(np.radians(fov) / 2))
     dx = center[0] - frame_width // 2
     dy = center[1] - frame_height // 2
