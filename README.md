@@ -1,8 +1,10 @@
-# SMU Drone Target Tracking
+# Vision-Based UAV Target Localization
 
-The camera vision component of my SMU drone project: detect a red circular target, estimate its distance from its apparent size, and show its position relative to the center of the camera image.
+An independently developed OpenCV prototype for detecting a red circular target, estimating its distance from apparent pixel size, and calculating camera-relative horizontal and vertical offsets.
 
-The Python prototype uses OpenCV for target detection and a calibrated, piecewise distance model. It runs on a webcam and displays a green alignment line from the target's center to the reference dot at the center of the image.
+The project originated in an SMU summer-program setting, where a team assembled a standard UAV airframe. The airframe itself was not an original design. My independent contribution documented here is the computer-vision software and its distance-calibration workflow.
+
+This repository contains a camera-based perception prototype. It processes a webcam feed and displays target location and estimated range; it does not issue flight commands or implement flight control or autonomous navigation.
 
 ## How it works
 
@@ -12,7 +14,13 @@ The Python prototype uses OpenCV for target detection and a calibrated, piecewis
 4. Estimate distance with the supplied exponential and linear calibration parameters.
 5. Convert the target's image offset into camera-relative horizontal and vertical offsets and display the result.
 
-The overlay uses the existing OpenCV font and displays `Distance` and `Offset: (x, y)` in centimeters. Positive X points right; positive Y points down in the image. This repository contains the vision prototype and does not send flight commands to a drone.
+The overlay uses the existing OpenCV font and displays `Distance` and `Offset: (x, y)` in centimeters. Positive X points right; positive Y points down in the image. These offsets are relative to the camera, not world coordinates.
+
+## Physical platform
+
+The physical platform was a standard UAV airframe assembled with a team during the SMU program. It was not an original airframe design. The work in this repository focuses on the independently developed vision software rather than aircraft design, propulsion, or flight-control hardware.
+
+Photos of the assembled platform can be added here when selected. Captions should distinguish the assembled airframe from the software developed for target localization.
 
 ## Run locally
 
@@ -28,7 +36,7 @@ Activate the environment:
 
 ```powershell
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 ```bash
