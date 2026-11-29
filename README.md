@@ -30,49 +30,6 @@ This repository contains a camera-based perception prototype. It processes a web
 
 The overlay displays `Distance` and `Offset: (x, y)` in centimeters. Positive X points right; positive Y points down in the image. The application also draws a line from the detected target to the center reference marker. These offsets are relative to the camera, not world coordinates.
 
-## Run locally
-
-Use a desktop Python environment with a webcam and support for OpenCV display windows.
-
-```bash
-git clone https://github.com/AIark-humans/SMU-Drone-Target-Tracking.git
-cd SMU-Drone-Target-Tracking
-python -m venv .venv
-```
-
-Activate the environment:
-
-```powershell
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-```
-
-```bash
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Install the dependencies and start the camera feed:
-
-```bash
-python -m pip install -r requirements.txt
-python src/main.py
-```
-
-The program opens camera **0** and shows two windows: `frame` for the original feed and `results` for the masked target and tracking overlay. Press **q** while an OpenCV window has focus to exit. If your webcam uses another index, change `cv.VideoCapture(0)` in `src/main.py`.
-
-The model parameter files are included in `models/`, so fitting the models is optional.
-
-## Refit the calibration models
-
-From the repository root, run:
-
-```bash
-python calibration/distance_model.py
-```
-
-This overwrites both model files in `models/` and prints errors on the same calibration samples used for fitting. Those errors are not an independent accuracy evaluation.
-
 ## Repository structure
 
 | Path | Purpose |
@@ -92,7 +49,7 @@ The recovered calibration dataset contains **66 measurements spanning 5–110 cm
 
 The offset calculation assumes the distance estimate is depth along the optical axis, a horizontal field of view of **72 degrees**, and square pixels. It uses focal length `f = width / (2 * tan(FOV / 2))`, then computes `X = dx * distance / f` and `Y = dy * distance / f`. These offsets are relative to the camera, not world coordinates.
 
-The original calibration resolution and radius-versus-diameter convention remain unconfirmed. The detector currently passes the target's **radius** to the distance model. If the calibration measurements represented diameter, set `use_diameter=True` in the `calculate_distance` call in `src/imageprocessing.py`. Check distances against a known reference using the same camera, target size, resolution, and measurement convention. Predictions outside 5–110 cm are extrapolations; nonpositive or nonfinite distance estimates are suppressed.
+The original calibration resolution and radius-versus-diameter convention remain unconfirmed. The detector currently passes the target's **radius** to the distance model. Predictions outside 5–110 cm are extrapolations; nonpositive or nonfinite distance estimates are suppressed.
 
 ## Source note
 
