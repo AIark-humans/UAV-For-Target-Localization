@@ -1,10 +1,6 @@
 # Vision-Based UAV Target Localization
 
-An OpenCV-based perception prototype for detecting a red circular target, estimating its distance from apparent pixel size, and calculating camera-relative horizontal and vertical offsets.
-
-The project began in an SMU summer-program setting, where a team assembled a standard UAV airframe. The airframe itself was not an original design. My independent contribution documented here is the computer-vision software and its distance-calibration workflow.
-
-This repository contains a camera-based perception prototype. It processes a webcam feed and displays target location and estimated range; it does not issue flight commands or implement flight control or autonomous navigation.
+I independently developed an OpenCV-based perception system for detecting a red circular target, estimating its distance from apparent pixel size, and calculating camera-relative horizontal and vertical offsets. The project originated during an SMU summer program, where my team assembled a standard UAV airframe. This repository documents the computer-vision software and distance-calibration workflow.
 
 ## Demonstration
 
@@ -12,13 +8,13 @@ This repository contains a camera-based perception prototype. It processes a web
 
 ![Target tracking example](assets/screenshots/target-tracking-example.png)
 
-*Example camera view showing the detected target, center reference marker, and alignment line. This is an earlier visual demonstration; its on-screen labels differ from the reconstructed interface described below.*
+*Example camera view showing the detected target, center reference marker, and alignment line.*
 
 ## Physical platform
 
 ![Assembled UAV platform](assets/platform/assembled-uav-platform.png)
 
-*Standard UAV airframe assembled with a team during the SMU summer program. The platform is shown as the physical test vehicle; the airframe was not designed from scratch as part of this project.*
+*UAV platform assembled with a team during the SMU summer program.*
 
 ## How it works
 
@@ -37,7 +33,7 @@ The overlay displays `Distance` and `Offset: (x, y)` in centimeters. Positive X 
 | `src/main.py` | Camera loop, display windows, target-to-center line, and distance/offset overlay. |
 | `src/imageprocessing.py` | Red-color masking, mask cleanup, contour filtering, and target detection. |
 | `src/tracking.py` | Piecewise distance estimation and conversion of image offsets into centimeters. |
-| `calibration/distance_model.py` | The 66 recovered calibration samples and the model-fitting script. |
+| `calibration/distance_model.py` | The 66 calibration samples and the model-fitting script. |
 | `models/` | Exponential and linear pixel-distance model parameters. |
 | `assets/demos/` | Recorded demonstration video. |
 | `assets/platform/` | Photographs of the assembled UAV platform. |
@@ -53,4 +49,4 @@ The original calibration resolution and radius-versus-diameter convention remain
 
 ## Source note
 
-This version combines recovered project files with reconstructed tracking and calibration code. The original model binaries and full tracking module were not recovered verbatim: the included parameter files were regenerated, and the camera-relative X/Y conversion was reconstructed. The supplied detection logic, model thresholds, overlay text, font, and alignment line are preserved here.
+The recorded demonstration predates the reconstructed interface and uses different on-screen labels. This version combines recovered project files with reconstructed tracking and calibration code. The original model binaries and full tracking module were not recovered verbatim: the included parameter files were regenerated, and the camera-relative X/Y conversion was reconstructed. The supplied detection logic, model thresholds, overlay text, font, and alignment line are preserved here.
