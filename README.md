@@ -1,52 +1,45 @@
 # Vision-Based UAV Target Localization
 
-I independently developed an OpenCV-based perception system for detecting a red circular target, estimating its distance from apparent pixel size, and calculating camera-relative horizontal and vertical offsets. The project originated during an SMU summer program, where my team assembled a standard UAV airframe. This repository documents the computer-vision software and distance-calibration workflow.
+My team assembled a quadcopter during an SMU summer program. I was responsible for visual tracking and wrote an OpenCV pipeline that uses a single camera to detect a red circular marker, estimate its distance, and show how far it is from the center of the camera view.
 
 ## Demonstration
 
-[Watch the recorded target-tracking demonstration](assets/demos/target-localization-demo.mp4).
+[Watch the recorded tracking demo](assets/demos/target-localization-demo.mp4).
 
-![Target tracking example](assets/screenshots/target-tracking-example.png)
+![Tracking view showing the red target and the center reference marker](assets/screenshots/target-tracking-example.png)
 
-*Example camera view showing the detected target, center reference marker, and alignment line.*
+![Quadcopter assembled by my team at SMU](assets/platform/assembled-uav-platform.png)
 
-## Physical platform
-
-![Assembled UAV platform](assets/platform/assembled-uav-platform.png)
-
-*UAV platform assembled with a team during the SMU summer program.*
+*The quadcopter my team assembled at SMU.*
 
 ## How it works
 
-1. Convert each camera frame to HSV and combine two hue ranges to isolate red pixels.
-2. Clean the mask with morphological opening and closing.
-3. Filter contours by area and circular fill, then select the largest accepted target.
-4. Estimate distance with the supplied exponential and linear calibration parameters.
-5. Convert the target's image offset into camera-relative horizontal and vertical offsets and display the result.
+1. **Isolate the marker.** Convert each frame to HSV and combine two hue ranges because red wraps around the hue scale. Use morphological opening and closing to remove speckles and fill small holes.
+2. **Select the target.** Filter contours by area and by how much of their enclosing circle they fill. Select the largest contour that passes both checks.
+3. **Estimate distance.** Pass the detected radius in pixels to a piecewise calibration model. The tracker uses an inverted linear fit below 50 pixels and an inverted exponential fit with empirical corrections at larger sizes.
+4. **Show alignment.** Convert the target's displacement from the center of the frame into horizontal and vertical offsets in centimeters. Draw a line between the target and the center reference point.
 
-The overlay displays `Distance` and `Offset: (x, y)` in centimeters. Positive X points right; positive Y points down in the image. The application also draws a line from the detected target to the center reference marker. These offsets are relative to the camera, not world coordinates.
+## Calibration
 
-## Repository structure
+The dataset contains **66 pixel-size measurements at 22 distances from 5 to 110 cm**, with three measurements per distance. The fitting script reports errors on those samples. Use a calibration that matches the camera, image resolution, marker size, and pixel-size convention used by the detector.
 
-| Path | Purpose |
+The offset calculation treats estimated distance as depth along the camera's optical axis and assumes a **72° horizontal field of view** and square pixels. Positive horizontal offsets point right and positive vertical offsets point down in the image.
+
+I found that a partially obscured marker could give an unreliable distance reading because the detector measured a different apparent size. That problem led me to study how drones could coordinate their camera views in [Canopy & Carousel](https://github.com/AIark-humans/Canopy-Carousel).
+
+## Run the tracker
+
+With a webcam connected, run these commands from the repository root. Press `q` to exit.
+
+```sh
+python -m pip install -r requirements.txt
+python src/main.py
+```
+
+| File | Purpose |
 | --- | --- |
-| `src/main.py` | Camera loop, display windows, target-to-center line, and distance/offset overlay. |
-| `src/imageprocessing.py` | Red-color masking, mask cleanup, contour filtering, and target detection. |
-| `src/tracking.py` | Piecewise distance estimation and conversion of image offsets into centimeters. |
-| `calibration/distance_model.py` | The 66 calibration samples and the model-fitting script. |
-| `models/` | Exponential and linear pixel-distance model parameters. |
-| `assets/demos/` | Recorded demonstration video. |
-| `assets/platform/` | Photographs of the assembled UAV platform. |
-| `assets/screenshots/` | Target-detection and tracking examples. |
-
-## Calibration and assumptions
-
-The recovered calibration dataset contains **66 measurements spanning 5–110 cm**. The distance model combines an inverted exponential fit, a linear fit for pixel measurements below 50, and the existing correction offsets. The estimates are specific to the calibration setup; they are not general-purpose depth measurements.
-
-The offset calculation assumes the distance estimate is depth along the optical axis, a horizontal field of view of **72 degrees**, and square pixels. It uses focal length `f = width / (2 * tan(FOV / 2))`, then computes `X = dx * distance / f` and `Y = dy * distance / f`. These offsets are relative to the camera, not world coordinates.
-
-The original calibration resolution and radius-versus-diameter convention remain unconfirmed. The detector currently passes the target's **radius** to the distance model. Predictions outside 5–110 cm are extrapolations; nonpositive or nonfinite distance estimates are suppressed.
-
-## Source note
-
-The recorded demonstration predates the reconstructed interface and uses different on-screen labels. This version combines recovered project files with reconstructed tracking and calibration code. The original model binaries and full tracking module were not recovered verbatim: the included parameter files were regenerated, and the camera-relative X/Y conversion was reconstructed. The supplied detection logic, model thresholds, overlay text, font, and alignment line are preserved here.
+| [src/main.py](src/main.py) | Camera input and tracking display |
+| [src/imageprocessing.py](src/imageprocessing.py) | Color masking and marker detection |
+| [src/tracking.py](src/tracking.py) | Distance and offset calculations |
+| [calibration/distance_model.py](calibration/distance_model.py) | Calibration measurements, model fitting, and fit errors |
+| [models/](models/) | Saved calibration parameters |

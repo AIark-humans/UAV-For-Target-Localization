@@ -1,4 +1,4 @@
-"""Fit the pixel-size distance models from the recovered calibration samples."""
+"""Fit the distance models from pixel-size measurements at known distances."""
 
 from pathlib import Path
 import sys

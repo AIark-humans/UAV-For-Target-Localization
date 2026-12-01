@@ -32,12 +32,8 @@ def find_center(mask):
 
 def improve_guess(mask, kernel_size=5):
     """
-    Clean up a mask. This replaces the original per-pixel neighbour counting
-    (which was slow in pure Python and only ever touched the last pixel).
-
-    - Opening (erode then dilate) removes small speckles.
-    - Closing (dilate then erode) fills small holes, e.g. the pinholes
-      inside the pad.
+    Remove small speckles with morphological opening and fill small holes
+    with morphological closing.
     """
     kernel = cv.getStructuringElement(cv.MORPH_ELLIPSE, (kernel_size, kernel_size))
     mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel)
@@ -48,12 +44,8 @@ def improve_guess(mask, kernel_size=5):
 def circle_clumps(mask, frame, min_area=50, min_fill_ratio=0.70,
                   color=(0, 255, 0), thickness=2, fov_deg=72):
     """
-    Find solid, roughly circular blobs in `mask`, draw the best one on `frame`,
-    and return (frame, center, radius, distance).
-
-    Every contour's values live in their own local variables, so a rejected
-    contour can never overwrite the values of an accepted one (the bug that
-    made the printed radius disagree with the drawn circle).
+    Find the largest contour that passes the area and circular fill checks.
+    Draw its enclosing circle and return (frame, center, radius, distance).
     """
     contours, _ = cv.findContours(mask, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
 

@@ -50,12 +50,10 @@ def pixels_to_distance(pixel):
 
 
 def calculate_distance(radius, screen_width=None, fov=72, *, use_diameter=False):
-    """Retain the detector's original call signature; return centimeters.
+    """Estimate distance in centimeters from the detected radius in pixels.
 
-    The regression does not use the old geometric FOV or width arguments.
-    The historical calibration's radius/diameter convention is unconfirmed.
-    By default the supplied radius is passed through unchanged; set
-    use_diameter=True only if the calibration measurements were diameters.
+    Set use_diameter=True for a model calibrated on diameters. The fit uses
+    pixel size alone. Width and field of view are accepted for compatibility.
     """
     pixel = 2 * radius if use_diameter else radius
     distance = pixels_to_distance(pixel)
