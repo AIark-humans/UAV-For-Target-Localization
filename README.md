@@ -21,7 +21,7 @@ My team assembled a quadcopter during an SMU summer program. I was responsible f
 
 ## Calibration
 
-The dataset contains **66 pixel-size measurements at 22 distances from 5 to 110 cm**, with three measurements per distance. The fitting script reports errors on those samples. Use a calibration that matches the camera, image resolution, marker size, and pixel-size convention used by the detector.
+The dataset contains **66 pixel-size measurements at 22 distances from 5 to 110 cm**, with three measurements per distance. The fitting script reports in-sample residuals, not independently measured tracking accuracy. Distance estimates are specific to the camera and marker setup. Use a calibration that matches the camera, image resolution, marker size, and pixel-size convention used by the detector.
 
 The offset calculation treats estimated distance as depth along the camera's optical axis and assumes a **72° horizontal field of view** and square pixels. Positive horizontal offsets point right and positive vertical offsets point down in the image.
 
