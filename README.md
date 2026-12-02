@@ -27,14 +27,7 @@ The offset calculation treats estimated distance as depth along the camera's opt
 
 I found that a partially obscured marker could give an unreliable distance reading because the detector measured a different apparent size. That problem led me to study how drones could coordinate their camera views in [Canopy & Carousel](https://github.com/AIark-humans/Canopy-Carousel).
 
-## Run the tracker
-
-With a webcam connected, run these commands from the repository root. Press `q` to exit.
-
-```sh
-python -m pip install -r requirements.txt
-python src/main.py
-```
+## Repository Structure
 
 | File | Purpose |
 | --- | --- |
