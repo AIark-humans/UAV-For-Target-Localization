@@ -4,7 +4,7 @@ My team assembled a quadcopter during an SMU summer program. I was responsible f
 
 ## Demonstration
 
-[Watch the recorded tracking demo](assets/demos/target-localization-demo.mp4).
+[Recorded tracking demo (MP4)](https://github.com/AIark-humans/UAV-For-Target-Localization/raw/refs/heads/main/assets/demos/target-localization-demo.mp4).
 
 <p align="center">
   <a href="assets/screenshots/target-tracking-example.png"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
