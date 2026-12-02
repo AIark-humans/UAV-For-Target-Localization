@@ -6,11 +6,17 @@ My team assembled a quadcopter during an SMU summer program. I was responsible f
 
 [Watch the recorded tracking demo](assets/demos/target-localization-demo.mp4).
 
-![Tracking view showing the red target and the center reference marker](assets/screenshots/target-tracking-example.png)
+<p align="center">
+  <a href="assets/screenshots/target-tracking-example.png"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
+  <br>
+  <em>Tracking interface showing the detected target and its alignment.</em>
+</p>
 
-![Quadcopter assembled by my team at SMU](assets/platform/assembled-uav-platform.png)
-
-*The quadcopter my team assembled at SMU.*
+<p align="center">
+  <a href="assets/platform/assembled-uav-platform.png"><img src="assets/platform/assembled-uav-platform.png" alt="The assembled quadcopter used for the SMU team project" width="560"></a>
+  <br>
+  <em>The quadcopter my team assembled at SMU.</em>
+</p>
 
 ## How it works
 
@@ -27,7 +33,7 @@ The offset calculation treats estimated distance as depth along the camera's opt
 
 I found that a partially obscured marker could give an unreliable distance reading because the detector measured a different apparent size. That problem led me to study how drones could coordinate their camera views in [Canopy & Carousel](https://github.com/AIark-humans/Canopy-Carousel).
 
-## Repository Structure
+## Repository structure
 
 | File | Purpose |
 | --- | --- |
