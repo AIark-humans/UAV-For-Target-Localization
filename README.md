@@ -1,10 +1,14 @@
 # Vision-Based UAV Target Localization
 
-My team assembled a quadcopter during an SMU summer program. I was responsible for visual tracking and wrote an OpenCV pipeline that uses a single camera to detect a red circular marker, estimate its distance, and show how far it is from the center of the camera view.
+[Recorded tracking demo (MP4)](https://github.com/AIark-humans/UAV-For-Target-Localization/raw/refs/heads/main/assets/demos/target-localization-demo.mp4).
+
+I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for the quadcopter my team assembled at SMU; the recording shows the measurements updating live.
+
+**Judged symposium presentation:** At SMU’s [Governor’s Science and Technology Champions’ Academy](https://www.smu.edu/lyle/centers-and-institutes/caruth/youth-programs-and-camps/governors-science-and-technology-champions-academy) symposium, our team presented the quadcopter and the vision algorithm I wrote to a panel of expert judges.
+
+I calibrated the model with 66 measurements at 22 distances. A partially obscured marker could appear smaller and give an unreliable distance estimate. That limitation led me to study how multiple cameras could share viewpoints in [Canopy & Carousel](https://github.com/AIark-humans/Canopy-Carousel).
 
 ## Demonstration
-
-[Recorded tracking demo (MP4)](https://github.com/AIark-humans/UAV-For-Target-Localization/raw/refs/heads/main/assets/demos/target-localization-demo.mp4).
 
 <p align="center">
   <a href="assets/screenshots/target-tracking-example.png"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
@@ -30,8 +34,6 @@ My team assembled a quadcopter during an SMU summer program. I was responsible f
 The dataset contains **66 pixel-size measurements at 22 distances from 5 to 110 cm**, with three measurements per distance. The fitting script reports in-sample residuals, not independently measured tracking accuracy. Distance estimates are specific to the camera and marker setup. Use a calibration that matches the camera, image resolution, marker size, and pixel-size convention used by the detector.
 
 The offset calculation treats estimated distance as depth along the camera's optical axis and assumes a **72° horizontal field of view** and square pixels. Positive horizontal offsets point right and positive vertical offsets point down in the image.
-
-I found that a partially obscured marker could give an unreliable distance reading because the detector measured a different apparent size. That problem led me to study how drones could coordinate their camera views in [Canopy & Carousel](https://github.com/AIark-humans/Canopy-Carousel).
 
 ## Repository structure
 
