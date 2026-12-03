@@ -1,6 +1,6 @@
 # Vision-Based UAV Target Localization
 
-[Recorded tracking demo (MP4)](https://github.com/AIark-humans/UAV-For-Target-Localization/raw/refs/heads/main/assets/demos/target-localization-demo.mp4).
+[Watch the tracking demo](https://youtu.be/G-FhhhPU7_8).
 
 I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for Scout Drone, a quadcopter my team assembled at SMU. The demo shows the display updating the marker’s distance and horizontal and vertical offsets in real time.
 
