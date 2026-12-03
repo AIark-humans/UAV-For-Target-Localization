@@ -2,7 +2,7 @@
 
 [Recorded tracking demo (MP4)](https://github.com/AIark-humans/UAV-For-Target-Localization/raw/refs/heads/main/assets/demos/target-localization-demo.mp4).
 
-I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for the quadcopter my team assembled at SMU; the recording shows the measurements updating live.
+I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for Scout Drone, a quadcopter my team assembled at SMU. The demo shows the display updating the marker’s distance and horizontal and vertical offsets in real time.
 
 **Judged symposium presentation:** At SMU’s [Governor’s Science and Technology Champions’ Academy](https://www.smu.edu/lyle/centers-and-institutes/caruth/youth-programs-and-camps/governors-science-and-technology-champions-academy) symposium, our team presented the quadcopter and the vision algorithm I wrote to a panel of expert judges.
 
@@ -19,7 +19,7 @@ I calibrated the model with 66 measurements at 22 distances. A partially obscure
 <p align="center">
   <a href="assets/platform/assembled-uav-platform.png"><img src="assets/platform/assembled-uav-platform.png" alt="The assembled quadcopter used for the SMU team project" width="560"></a>
   <br>
-  <em>The quadcopter my team assembled at SMU.</em>
+  <em>Scout Drone, the quadcopter my team assembled at SMU.</em>
 </p>
 
 ## How it works
