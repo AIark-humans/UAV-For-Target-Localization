@@ -1,6 +1,6 @@
 # Vision-Based UAV Target Localization
 
-[Watch the tracking demo](https://youtu.be/G-FhhhPU7_8).
+[Watch the 22-second tracking demo](https://youtu.be/G-FhhhPU7_8).
 
 I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for Scout Drone, a quadcopter my team assembled at SMU. The demo shows the display updating the marker’s distance and horizontal and vertical offsets in real time.
 
@@ -13,9 +13,9 @@ I calibrated the model with 66 measurements at 22 distances. A partially obscure
 ## Demonstration
 
 <p align="center">
-  <a href="assets/screenshots/target-tracking-example.png"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
+  <a href="https://youtu.be/G-FhhhPU7_8"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
   <br>
-  <em>Tracking interface showing the detected target and its alignment.</em>
+  <a href="https://youtu.be/G-FhhhPU7_8"><strong>▶ Watch the 22-second tracking demo on YouTube</strong></a>
 </p>
 
 <p align="center">
