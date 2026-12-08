@@ -8,7 +8,7 @@
 
 ## Problem
 
-Our group was tasked with identifying possible targets for dropping packages.
+Our group was tasked with identifying possible targets for dropping packages. I took charge of designing the algorithm to spot the targets and find their distances, while my group handled a lot of the hardware. However, I did go back and help sodder significant portions of the hardware including the flight computer.
 
 ## What I did
 
