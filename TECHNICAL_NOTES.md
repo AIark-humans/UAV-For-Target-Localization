@@ -1,8 +1,8 @@
-# Vision-Based UAV Target Localization
+# Vision-Based Unmanned Aerial Vehicle (UAV) Target Localization
 
 [Watch the 22-second tracking demo](https://youtu.be/G-FhhhPU7_8).
 
-I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for Scout Drone, a quadcopter my team assembled at SMU. The demo shows the display updating the marker’s distance and horizontal and vertical offsets in real time.
+I made a single camera estimate how far away a known-size marker was and how far it sat from the center of the frame. I wrote that tracking software for Scout Drone, a quadcopter my team assembled at Southern Methodist University (SMU). The demo shows the display updating the marker’s distance and horizontal and vertical offsets in real time.
 
 **Independent test results:** The vision system recorded **1.9% mean absolute error** and **3.3% root mean square error** in tests separate from the calibration measurements. [Test and calibration details](#testing-and-calibration)
 
@@ -26,7 +26,7 @@ I calibrated the model with 66 measurements at 22 distances. A partially obscure
 
 ## How it works
 
-1. **Isolate the marker.** Convert each frame to HSV and combine two hue ranges because red wraps around the hue scale. Use morphological opening and closing to remove speckles and fill small holes.
+1. **Isolate the marker.** Convert each frame to hue, saturation and value (HSV) and combine two hue ranges because red wraps around the hue scale. Use morphological opening and closing to remove speckles and fill small holes.
 2. **Select the target.** Filter contours by area and by how much of their enclosing circle they fill. Select the largest contour that passes both checks.
 3. **Estimate distance.** Pass the detected radius in pixels to a piecewise calibration model. The tracker uses an inverted linear fit below 50 pixels and an inverted exponential fit with empirical corrections at larger sizes.
 4. **Show alignment.** Convert the target's displacement from the center of the frame into horizontal and vertical offsets in centimeters. Draw a line between the target and the center reference point.
