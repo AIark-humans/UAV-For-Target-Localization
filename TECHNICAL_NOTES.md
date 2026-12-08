@@ -13,13 +13,13 @@ I calibrated the model with 66 measurements at 22 distances. A partially obscure
 ## Demonstration
 
 <p align="center">
-  <a href="https://youtu.be/G-FhhhPU7_8"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="720"></a>
+  <a href="https://youtu.be/G-FhhhPU7_8"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking view showing the red target and the center reference marker" width="640"></a>
   <br>
   <a href="https://youtu.be/G-FhhhPU7_8"><strong>▶ Watch the 22-second tracking demo on YouTube</strong></a>
 </p>
 
 <p align="center">
-  <a href="assets/platform/assembled-uav-platform.png"><img src="assets/platform/assembled-uav-platform.png" alt="The assembled quadcopter used for the SMU team project" width="560"></a>
+  <a href="assets/platform/assembled-uav-platform.png"><img src="assets/platform/assembled-uav-platform.png" alt="The assembled quadcopter used for the SMU team project" width="640"></a>
   <br>
   <em>Scout Drone, the quadcopter my team assembled at SMU.</em>
 </p>

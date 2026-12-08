@@ -2,7 +2,9 @@
 
 **Summary:** I personally wrote the camera software for a quadcopter my team and I assembled. Using a single camera, it estimated a known target's distance and horizontal and vertical offsets.
 
-[![Tracking demo](https://github.com/AIark-humans/UAV-For-Target-Localization/blob/main/assets/screenshots/target-tracking-example.png)](https://youtu.be/G-FhhhPU7_8)
+<p align="center">
+  <a href="https://youtu.be/G-FhhhPU7_8"><img src="assets/screenshots/target-tracking-example.png" alt="Tracking demo" width="640"></a>
+</p>
 
 [Watch the tracking demo](https://youtu.be/G-FhhhPU7_8)
 
@@ -14,7 +16,9 @@ Our group was tasked with identifying possible targets for dropping packages. I 
 
 I used hue, saturation and value (HSV) color filtering and contour detection to identify the red target. I calibrated distance against its pixel radius using 66 measurements at 22 distances (5–110 cm). The software also converts the marker's position in the image into horizontal and vertical offsets.
 
-![Our assembled quadcopter](https://github.com/AIark-humans/UAV-For-Target-Localization/blob/main/assets/platform/assembled-uav-platform.png)
+<p align="center">
+  <img src="assets/platform/assembled-uav-platform.png" alt="Our assembled quadcopter" width="640">
+</p>
 
 ## Results
 
