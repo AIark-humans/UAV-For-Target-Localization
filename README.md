@@ -1,6 +1,6 @@
 # Unmanned Aerial Vehicle (UAV) Target Localization
 
-**Summary:** I wrote the camera software for a quadcopter my team assembled at Southern Methodist University (SMU). Using a single camera, it estimated a known marker's distance and horizontal and vertical offsets.
+**Summary:** I personally wrote the camera software for a quadcopter my team and I assembled. Using a single camera, it estimated a known target's distance and horizontal and vertical offsets.
 
 [![Tracking demo](https://github.com/AIark-humans/UAV-For-Target-Localization/blob/main/assets/screenshots/target-tracking-example.png)](https://youtu.be/G-FhhhPU7_8)
 
@@ -8,11 +8,11 @@
 
 ## Problem
 
-We wanted to locate a marker from a drone's camera without using a separate range sensor.
+Our group was tasked with identifying possible targets for dropping packages.
 
 ## What I did
 
-I used hue, saturation and value (HSV) color filtering and contour detection to identify the red marker. I calibrated distance against its pixel radius using 66 measurements at 22 distances (5–110 cm). The software also converts the marker's position in the image into horizontal and vertical offsets.
+I used hue, saturation and value (HSV) color filtering and contour detection to identify the red target. I calibrated distance against its pixel radius using 66 measurements at 22 distances (5–110 cm). The software also converts the marker's position in the image into horizontal and vertical offsets.
 
 ![Our assembled quadcopter](https://github.com/AIark-humans/UAV-For-Target-Localization/blob/main/assets/platform/assembled-uav-platform.png)
 
